@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساعد مشاريع التخرج — جامعة إيبلا الخاصة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-deep: #061228;
+            --navy: #0c1d3d;
+            --navy-mid: #142a52;
+            --surface: #0f2345;
+            --surface-2: #152c55;
+            --border: #1e3a66;
+            --border-soft: rgba(30, 58, 102, 0.65);
+            --text: #f2f4f8;
+            --text-muted: #94a3c4;
+            --gold: #d4af37;
+            --gold-soft: #e8c547;
+            --gold-dim: rgba(212, 175, 55, 0.18);
+            --user-bg: #123056;
+            --user-border: #1e4580;
+            --danger: #f08c8c;
+            --header-h: 4.25rem;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            height: 100%;
+            background: var(--navy-deep);
+            color: var(--text);
+            font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+            overflow: hidden;
+        }
+
+        body {
+            background:
+                radial-gradient(1000px 500px at 100% 0%, rgba(212, 175, 55, 0.07), transparent 55%),
+                radial-gradient(800px 400px at 0% 100%, rgba(20, 90, 140, 0.12), transparent 50%),
+                linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 45%, #070f1f 100%);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(var(--border-soft) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+            background-size: 48px 48px;
+            opacity: 0.22;
+            pointer-events: none;
+            mask-image: radial-gradient(ellipse 85% 70% at 50% 40%, black 15%, transparent 75%);
+            -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 40%, black 15%, transparent 75%);
+        }
+
+        .shell {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            height: 100vh;
+        }
+
+        /* ========== Top bar: University ========== */
+        .uni-bar {
+            flex-shrink: 0;
+            height: var(--header-h);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 1.25rem;
+            background: linear-gradient(180deg, rgba(8, 20, 45, 0.98) 0%, rgba(10, 28, 58, 0.94) 100%);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+            position: relative;
+            z-index: 2;
+        }
+
+        .uni-bar-inner {
+            width: 100%;
+            max-width: 920px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .uni-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            min-width: 0;
+        }
+
+        .uni-seal {
+            width: 3rem;
+            height: 3rem;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: linear-gradient(145deg, var(--gold-soft) 0%, var(--gold) 45%, #8b6914 100%);
+            display: grid;
+            place-items: center;
+            font-family: 'El Messiri', serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--navy-deep);
+            box-shadow:
+                0 0 0 2px rgba(255, 255, 255, 0.25),
+                0 6px 20px rgba(0, 0, 0, 0.4);
+            letter-spacing: 0.02em;
+        }
+
+        .uni-names {
+            min-width: 0;
+        }
+
+        .uni-names h1 {
+            font-family: 'El Messiri', serif;
+            font-weight: 700;
+            font-size: clamp(0.95rem, 2.8vw, 1.15rem);
+            color: var(--text);
+            letter-spacing: 0.02em;
+            line-height: 1.35;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .uni-names p {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 0.15rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .uni-tag {
+            display: none;
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--gold-soft);
+            background: var(--gold-dim);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 0.35rem 0.6rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        @media (min-width: 640px) {
+            .uni-tag { display: inline-block; }
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-shrink: 0;
+        }
+
+        .model-select-wrapper {
+            position: relative;
+        }
+
+        .model-select {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 0.45rem 1.9rem 0.45rem 0.75rem;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            appearance: none;
+            -webkit-appearance: none;
+            direction: ltr;
+            text-align: start;
+            min-width: 9.5rem;
+            max-width: 11rem;
+        }
+
+        .model-select:hover:not(:disabled) {
+            border-color: var(--gold);
+        }
+
+        .model-select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px var(--gold-dim);
+        }
+
+        .model-select:disabled {
+            opacity: 0.55;
+            cursor: wait;
+        }
+
+        .model-select-wrapper::after {
+            content: '';
+            position: absolute;
+            left: 0.65rem;
+            top: 50%;
+            width: 6px;
+            height: 6px;
+            border-right: 1.5px solid var(--text-muted);
+            border-bottom: 1.5px solid var(--text-muted);
+            transform: translateY(-70%) rotate(45deg);
+            pointer-events: none;
+        }
+
+        .clear-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 0.45rem 0.85rem;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+            white-space: nowrap;
+        }
+
+        .clear-btn:hover {
+            color: var(--gold-soft);
+            border-color: rgba(212, 175, 55, 0.45);
+            background: var(--gold-dim);
+        }
+
+        /* ========== App body ========== */
+        .app {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            max-width: 920px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            border-inline: 1px solid var(--border-soft);
+            background: rgba(8, 18, 40, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .panel-title {
+            padding: 0.85rem 1.35rem 0.5rem;
+            border-bottom: 1px solid var(--border-soft);
+            background: linear-gradient(180deg, rgba(15, 35, 69, 0.6) 0%, transparent 100%);
+        }
+
+        .panel-title h2 {
+            font-family: 'El Messiri', serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .panel-title span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        .messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.25rem 1.35rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+            scroll-behavior: smooth;
+        }
+
+        .messages::-webkit-scrollbar { width: 7px; }
+        .messages::-webkit-scrollbar-track { background: transparent; }
+        .messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        .messages::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+        .welcome {
+            margin: auto;
+            text-align: center;
+            max-width: 540px;
+            padding: 1.75rem 1rem 1rem;
+            animation: fade-up 0.55s ease-out;
+        }
+
+        .welcome-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--gold-soft);
+            background: var(--gold-dim);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            margin-bottom: 1.1rem;
+            letter-spacing: 0.02em;
+        }
+
+        .welcome h2 {
+            font-family: 'El Messiri', serif;
+            font-size: clamp(1.45rem, 4vw, 1.85rem);
+            font-weight: 600;
+            margin-bottom: 0.65rem;
+            color: var(--text);
+            line-height: 1.35;
+        }
+
+        .welcome .lead {
+            color: var(--text-muted);
+            margin-bottom: 1.65rem;
+            font-size: 0.92rem;
+            line-height: 1.75;
+        }
+
+        .suggestions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.7rem;
+            text-align: start;
+        }
+
+        .suggestion {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-inline-end: 3px solid var(--gold);
+            padding: 0.95rem 1rem;
+            border-radius: 12px;
+            font-family: inherit;
+            color: var(--text);
+            text-align: start;
+            cursor: pointer;
+            transition: transform 0.18s, border-color 0.18s, background 0.18s, box-shadow 0.18s;
+            font-size: 0.88rem;
+            line-height: 1.55;
+        }
+
+        .suggestion:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            background: var(--surface-2);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+        }
+
+        @media (max-width: 600px) {
+            .suggestions { grid-template-columns: 1fr; }
+            .uni-names p { display: none; }
+            .model-select { min-width: 7.5rem; max-width: 9rem; font-size: 0.72rem; }
+        }
+
+        .message {
+            max-width: 88%;
+            animation: fade-up 0.32s ease-out;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message.user { align-self: flex-start; }
+        .message.assistant { align-self: flex-end; }
+
+        .role-label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-bottom: 0.35rem;
+            font-weight: 600;
+            padding-inline: 0.25rem;
+        }
+
+        .message.assistant .role-label {
+            color: var(--gold-soft);
+        }
+
+        .bubble {
+            padding: 0.95rem 1.2rem;
+            border-radius: 16px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            line-height: 1.8;
+        }
+
+        .message.user .bubble {
+            background: var(--user-bg);
+            border: 1px solid var(--user-border);
+            border-top-right-radius: 5px;
+        }
+
+        .message.assistant .bubble {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-top-left-radius: 5px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .bubble.error {
+            color: var(--danger);
+            background: rgba(240, 140, 140, 0.1);
+            border-color: rgba(240, 140, 140, 0.35);
+        }
+
+        .typing {
+            display: inline-flex;
+            gap: 5px;
+            padding: 0.25rem 0.05rem;
+        }
+
+        .typing span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--gold);
+            animation: bounce 1.35s infinite ease-in-out both;
+        }
+
+        .typing span:nth-child(1) { animation-delay: -0.32s; }
+        .typing span:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0.55); opacity: 0.45; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fade-up {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .input-area {
+            flex-shrink: 0;
+            padding: 1rem 1.35rem 1.2rem;
+            border-top: 1px solid var(--border-soft);
+            background: linear-gradient(0deg, rgba(6, 18, 40, 0.92) 0%, rgba(10, 25, 52, 0.75) 100%);
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 0.55rem;
+            align-items: flex-end;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 0.45rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px var(--gold-dim);
+        }
+
+        textarea {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.98rem;
+            line-height: 1.6;
+            resize: none;
+            padding: 0.55rem 0.8rem;
+            max-height: 180px;
+            min-height: 28px;
+            outline: none;
+        }
+
+        textarea::placeholder { color: var(--text-muted); opacity: 0.85; }
+
+        .send-btn {
+            background: linear-gradient(145deg, var(--gold-soft), var(--gold));
+            color: var(--navy-deep);
+            border: none;
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: transform 0.18s, filter 0.18s, box-shadow 0.18s;
+            flex-shrink: 0;
+            box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+        }
+
+        .send-btn:hover:not(:disabled) {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .send-btn svg {
+            width: 18px;
+            height: 18px;
+            transform: scaleX(-1);
+        }
+
+        .hint {
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 0.55rem;
+        }
+
+        kbd {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 1px 6px;
+            font-family: inherit;
+            font-size: 0.68rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="shell">
+        <header class="uni-bar" role="banner">
+            <div class="uni-bar-inner">
+                <div class="uni-brand">
+                    <div class="uni-seal" aria-hidden="true">إ</div>
+                    <div class="uni-names">
+                        <h1>جامعة إيبلا الخاصة</h1>
+                        <p>Ebla Private University</p>
+                    </div>
+                </div>
+                <span class="uni-tag">بوابة طلابية</span>
+                <div class="header-actions">
+                    <div class="model-select-wrapper">
+                        <select class="model-select" id="model-select" title="نموذج المحادثة" disabled>
+                            <option value="">جاري التحميل...</option>
+                        </select>
+                    </div>
+                    <button type="button" class="clear-btn" onclick="clearChat()">محادثة جديدة</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="app">
+            <div class="panel-title">
+                <h2>مساعد اقتراح مشاريع التخرج</h2>
+                <span>محادثة مع نموذج محلي (Ollama) استناداً إلى ملف Excel: العنوان، الوصف، التقنيات</span>
+            </div>
+
+            <div class="messages" id="messages">
+                <div class="welcome" id="welcome">
+                    <div class="welcome-badge">جامعة إيبلا الخاصة · هندسة وتقنية</div>
+                    <h2>أهلاً بك في المساعد الأكاديمي</h2>
+                    <p class="lead">صفحة مخصّصة لطلاب الجامعة لاقتراح أفكار مشاريع التخرج وفق بيانات المشاريع المرجعية. تأكد من ضبط ملف <strong>projects.xlsx</strong> على الخادم، ثم اطرح سؤالك أو اختر أحد الاقتراحات أدناه.</p>
+                    <div class="suggestions">
+                        <button type="button" class="suggestion" onclick="useSuggestion('اقترح لي مشروع تخرج في مجال الذكاء الاصطناعي مناسب لمستوى البكالوريوس')">
+                            ذكاء اصطناعي وتعلم آلي
+                        </button>
+                        <button type="button" class="suggestion" onclick="useSuggestion('أريد فكرة مشروع تخرج لتطبيق ويب أو موبايل يلبي احتياجاً مجتمعياً')">
+                            تطبيق ويب أو موبايل
+                        </button>
+                        <button type="button" class="suggestion" onclick="useSuggestion('اقترح مشروعاً يعتمد على معالجة الصور أو الرؤية الحاسوبية')">
+                            رؤية حاسوبية ومعالجة وسائط
+                        </button>
+                        <button type="button" class="suggestion" onclick="useSuggestion('أفكار لمشروع تخرج في إنترنت الأشياء أو الأنظمة المضمنة')">
+                            IoT وأنظمة مضمنة
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <textarea
+                        id="input"
+                        placeholder="اكتب طلبك هنا… (مثلاً: اقترح مشروعاً في مجال أمن المعلومات)"
+                        rows="1"
+                        onkeydown="handleKey(event)"
+                        oninput="autoResize(this)"
+                    ></textarea>
+                    <button type="button" class="send-btn" id="send-btn" onclick="sendMessage()" title="إرسال" aria-label="إرسال">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+                <div class="hint">
+                    <kbd>Enter</kbd> إرسال · <kbd>Shift</kbd> + <kbd>Enter</kbd> سطر جديد
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const messagesEl = document.getElementById('messages');
+        const inputEl = document.getElementById('input');
+        const sendBtn = document.getElementById('send-btn');
+        const modelSelect = document.getElementById('model-select');
+
+        let conversation = [];
+        let isLoading = false;
+        let selectedModel = 'qwen2.5:7b';
+
+        const WELCOME_HTML = document.getElementById('welcome').outerHTML;
+
+        async function loadModels() {
+            try {
+                const res = await fetch('/api/models');
+                const data = await res.json();
+
+                modelSelect.innerHTML = '';
+                const models = (data.models && data.models.length) ? data.models : [data.default];
+
+                models.forEach(function (name) {
+                    const opt = document.createElement('option');
+                    opt.value = name;
+                    opt.textContent = name;
+                    if (name === data.default) opt.selected = true;
+                    modelSelect.appendChild(opt);
+                });
+
+                selectedModel = data.default;
+                modelSelect.disabled = false;
+
+                if (data.error) {
+                    console.warn('Ollama:', data.error);
+                }
+            } catch (e) {
+                console.error(e);
+                modelSelect.innerHTML = '<option value="' + selectedModel + '">' + selectedModel + '</option>';
+                modelSelect.disabled = false;
+            }
+        }
+
+        modelSelect.addEventListener('change', function (e) {
+            selectedModel = e.target.value;
+        });
+
+        function autoResize(el) {
+            el.style.height = 'auto';
+            el.style.height = Math.min(el.scrollHeight, 180) + 'px';
+        }
+
+        function handleKey(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        }
+
+        function useSuggestion(text) {
+            inputEl.value = text;
+            autoResize(inputEl);
+            sendMessage();
+        }
+
+        function clearChat() {
+            conversation = [];
+            messagesEl.innerHTML = WELCOME_HTML;
+        }
+
+        function removeWelcome() {
+            const w = document.getElementById('welcome');
+            if (w) w.remove();
+        }
+
+        function addMessage(role, content, isError) {
+            removeWelcome();
+
+            const msgEl = document.createElement('div');
+            msgEl.className = 'message ' + role;
+
+            const label = document.createElement('div');
+            label.className = 'role-label';
+            label.textContent = role === 'user' ? 'أنت' : 'المساعد';
+            msgEl.appendChild(label);
+
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble' + (isError ? ' error' : '');
+            bubble.textContent = content;
+            msgEl.appendChild(bubble);
+
+            messagesEl.appendChild(msgEl);
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+            return bubble;
+        }
+
+        function addTypingIndicator() {
+            removeWelcome();
+            const msgEl = document.createElement('div');
+            msgEl.className = 'message assistant';
+            msgEl.id = 'typing-msg';
+            msgEl.innerHTML =
+                '<div class="role-label">المساعد</div>' +
+                '<div class="bubble"><div class="typing"><span></span><span></span><span></span></div></div>';
+            messagesEl.appendChild(msgEl);
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const el = document.getElementById('typing-msg');
+            if (el) el.remove();
+        }
+
+        async function sendMessage() {
+            const text = inputEl.value.trim();
+            if (!text || isLoading) return;
+
+            isLoading = true;
+            sendBtn.disabled = true;
+
+            addMessage('user', text);
+            conversation.push({ role: 'user', content: text });
+
+            inputEl.value = '';
+            autoResize(inputEl);
+
+            addTypingIndicator();
+
+            try {
+                const res = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        query: text,
+                        history: conversation.slice(0, -1),
+                        model: selectedModel
+                    })
+                });
+
+                removeTypingIndicator();
+
+                if (!res.ok) {
+                    const err = await res.json().catch(function () { return { detail: 'خطأ غير معروف' }; });
+                    addMessage('assistant', '⚠️ ' + (err.detail || 'فشل الاتصال بالخادم'), true);
+                } else {
+                    const data = await res.json();
+                    addMessage('assistant', data.message);
+                    conversation.push({ role: 'assistant', content: data.message });
+                }
+            } catch (e) {
+                removeTypingIndicator();
+                addMessage('assistant', '⚠️ خطأ في الاتصال: ' + e.message, true);
+            } finally {
+                isLoading = false;
+                sendBtn.disabled = false;
+                inputEl.focus();
+            }
+        }
+
+        inputEl.focus();
+        loadModels();
+    </script>
+</body>
+</html>
