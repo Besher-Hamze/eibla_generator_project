@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الإدارة — جامعة إيبلا</title>
+  <style>
+    :root {
+      --blue: #001fcc;
+      --blue-dark: #001899;
+      --bg: #eef1fb;
+      --card: #fff;
+      --text: #1a1a1a;
+      --muted: #64748b;
+      --green: #0d9488;
+      --red: #dc2626;
+      --orange: #ea580c;
+      --purple: #7c3aed;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Login ── */
+    #loginView {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: linear-gradient(160deg, #001899 0%, #001fcc 45%, #3355ee 100%);
+    }
+    .login-box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 2rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    }
+    .login-logo {
+      width: 56px;
+      height: 56px;
+      background: var(--blue);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+    .login-box h1 { margin: 0 0 0.25rem; font-size: 1.35rem; }
+    .login-box p { margin: 0 0 1.5rem; color: var(--muted); font-size: 0.9rem; }
+
+    /* ── Dashboard header ── */
+    .dash-header {
+      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      color: #fff;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .dash-header h1 { margin: 0; font-size: 1.2rem; }
+    .dash-header p { margin: 0.2rem 0 0; opacity: 0.85; font-size: 0.82rem; }
+    .header-actions { display: flex; gap: 0.5rem; align-items: center; }
+    .admin-name {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      background: rgba(255,255,255,0.15);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 1.25rem; }
+
+    /* ── Stats ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .stat {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      box-shadow: 0 2px 10px rgba(0,31,204,0.05);
+      border: 1px solid #e8edff;
+    }
+    .stat .num { font-size: 1.75rem; font-weight: 800; line-height: 1; }
+    .stat .lbl { font-size: 0.8rem; color: var(--muted); margin-top: 0.35rem; }
+    .stat.orange .num { color: var(--orange); }
+    .stat.blue .num { color: var(--blue); }
+    .stat.purple .num { color: var(--purple); }
+    .stat.green .num { color: var(--green); }
+    .stat.red .num { color: var(--red); }
+
+    /* ── Shared ── */
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.35rem; }
+    input, select {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid #c5cfe8;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    input:focus { outline: 2px solid #a5b4fc; border-color: var(--blue); }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 0.65rem 1rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    .btn-primary { background: var(--blue); color: #fff; width: 100%; padding: 0.8rem; }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.25); }
+    .btn-sm { padding: 0.45rem 0.85rem; font-size: 0.82rem; }
+    .btn-approve { background: var(--green); color: #fff; }
+    .btn-reject { background: #fff; color: var(--red); border: 1px solid #fecaca; }
+    .btn-refresh { background: #eef1fb; color: var(--blue); border: 1px solid #c5cfe8; }
+
+    .panel {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 12px rgba(0,31,204,0.05);
+      border: 1px solid #e8edff;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+    .panel-head h2 { margin: 0; font-size: 1rem; }
+
+    .filters { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .chip {
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid #c5cfe8;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-family: inherit;
+    }
+    .chip.active { background: #dde4ff; border-color: var(--blue); color: var(--blue); font-weight: 600; }
+
+    .list { display: flex; flex-direction: column; gap: 0.65rem; }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      border: 1px solid #e8edff;
+    }
+    .card-head { display: flex; justify-content: space-between; gap: 0.75rem; align-items: start; }
+    .card h3 { margin: 0 0 0.35rem; font-size: 1.02rem; }
+    .meta { color: var(--muted); font-size: 0.84rem; line-height: 1.65; }
+    .badges { display: flex; gap: 0.35rem; flex-wrap: wrap; justify-content: end; }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .badge.pending { background: #ffedd5; color: var(--orange); }
+    .badge.approved { background: #ccfbf1; color: var(--green); }
+    .badge.rejected { background: #fee2e2; color: var(--red); }
+    .badge.student { background: #dde4ff; color: var(--blue); }
+    .badge.doctor { background: #f3e8ff; color: var(--purple); }
+    .actions { display: flex; gap: 0.5rem; margin-top: 0.85rem; }
+
+    .empty { text-align: center; color: var(--muted); padding: 2rem 1rem; }
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      z-index: 100;
+      display: none;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .toast.error { background: #fee2e2; color: var(--red); display: block; }
+    .toast.success { background: #ccfbf1; color: var(--green); display: block; }
+    #loading { text-align: center; color: var(--muted); padding: 1.5rem; display: none; }
+
+    .hidden { display: none !important; }
+    .login-error { color: var(--red); font-size: 0.85rem; margin-top: 0.75rem; display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ LOGIN ═══ -->
+  <div id="loginView">
+    <div class="login-box">
+      <div class="login-logo">E</div>
+      <h1>تسجيل دخول المدير</h1>
+      <p>جامعة إيبلا الخاصة — لوحة إدارة التسجيل</p>
+      <form id="loginForm">
+        <div style="margin-bottom: 0.85rem">
+          <label>اسم المستخدم</label>
+          <input id="loginUser" type="text" autocomplete="username" required />
+        </div>
+        <div style="margin-bottom: 1.1rem">
+          <label>كلمة المرور</label>
+          <input id="loginPass" type="password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn-primary" id="loginBtn">دخول</button>
+      </form>
+      <div id="loginError" class="login-error"></div>
+    </div>
+  </div>
+
+  <!-- ═══ DASHBOARD ═══ -->
+  <div id="dashView" class="hidden">
+    <header class="dash-header">
+      <div>
+        <h1>لوحة الإدارة</h1>
+        <p>طلبات تسجيل الطلاب والدكاترة</p>
+      </div>
+      <div class="header-actions">
+        <span class="admin-name" id="adminName"></span>
+        <button class="btn-ghost btn-sm" onclick="refreshAll()">تحديث</button>
+        <button class="btn-ghost btn-sm" onclick="logout()">خروج</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="stats" id="stats"></div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>طلبات التسجيل</h2>
+          <button class="btn-refresh btn-sm" onclick="loadList()">تحديث القائمة</button>
+        </div>
+        <div class="filters" id="statusFilters"></div>
+        <div class="filters" id="roleFilters" style="margin-top:0.5rem"></div>
+      </div>
+
+      <div id="loading">جاري التحميل...</div>
+      <div class="list" id="list"></div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // API ثابت — نفس السيرفر اللي يخدم الصفحة
+    const API = `${location.origin}/api`;
+    const SESSION_KEY = 'ebla_admin_session';
+
+    const STATUS = [
+      ['pending', 'بانتظار'],
+      ['approved', 'موافق'],
+      ['rejected', 'مرفوض'],
+      ['all', 'الكل'],
+    ];
+    const ROLES = [
+      ['all', 'الكل'],
+      ['student', 'طلاب'],
+      ['doctor', 'دكاترة'],
+    ];
+
+    let session = null;
+    let currentStatus = 'pending';
+    let currentRole = 'all';
+
+    function $(id) { return document.getElementById(id); }
+
+    function loadSession() {
+      try {
+        session = JSON.parse(sessionStorage.getItem(SESSION_KEY));
+      } catch { session = null; }
+    }
+
+    function saveSession(data) {
+      session = data;
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(data));
+    }
+
+    function clearSession() {
+      session = null;
+      sessionStorage.removeItem(SESSION_KEY);
+    }
+
+    function showView(loggedIn) {
+      $('loginView').classList.toggle('hidden', loggedIn);
+      $('dashView').classList.toggle('hidden', !loggedIn);
+    }
+
+    function toast(msg, type = 'success') {
+      const el = $('toast');
+      el.textContent = msg;
+      el.className = `toast ${type}`;
+      setTimeout(() => { el.className = 'toast'; }, 3000);
+    }
+
+    async function api(path, method = 'GET', body) {
+      const opts = {
+        method,
+        headers: { 'X-Admin-Key': session.token },
+      };
+      if (body) {
+        opts.headers['Content-Type'] = 'application/json';
+        opts.body = JSON.stringify(body);
+      }
+      const res = await fetch(`${API}${path}`, opts);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || `خطأ ${res.status}`);
+      return data;
+    }
+
+    // ── Login ──
+    $('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = $('loginBtn');
+      const errEl = $('loginError');
+      errEl.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'جاري الدخول...';
+
+      try {
+        const res = await fetch(`${API}/admin/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: $('loginUser').value.trim(),
+            password: $('loginPass').value,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.message || 'فشل تسجيل الدخول');
+
+        saveSession({ token: data.token, username: data.username });
+        enterDashboard();
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'دخول';
+      }
+    });
+
+    function logout() {
+      clearSession();
+      showView(false);
+      $('loginPass').value = '';
+    }
+
+    async function enterDashboard() {
+      $('adminName').textContent = session.username;
+      showView(true);
+      renderFilters();
+      await refreshAll();
+    }
+
+    async function refreshAll() {
+      await Promise.all([loadStats(), loadList()]);
+    }
+
+    // ── Stats ──
+    async function loadStats() {
+      try {
+        const s = await api('/admin/stats');
+        $('stats').innerHTML = `
+          <div class="stat orange"><div class="num">${s.pending}</div><div class="lbl">بانتظار الموافقة</div></div>
+          <div class="stat blue"><div class="num">${s.pendingStudents}</div><div class="lbl">طلاب بانتظار</div></div>
+          <div class="stat purple"><div class="num">${s.pendingDoctors}</div><div class="lbl">دكاترة بانتظار</div></div>
+          <div class="stat green"><div class="num">${s.approved}</div><div class="lbl">موافق عليهم</div></div>
+          <div class="stat red"><div class="num">${s.rejected}</div><div class="lbl">مرفوضين</div></div>
+          <div class="stat"><div class="num">${s.total}</div><div class="lbl">إجمالي المسجّلين</div></div>
+        `;
+      } catch (e) {
+        if (e.message.includes('401') || e.message.includes('مفتاح')) logout();
+      }
+    }
+
+    // ── Filters ──
+    function renderFilters() {
+      $('statusFilters').innerHTML = STATUS.map(([v, l]) =>
+        `<button class="chip ${currentStatus === v ? 'active' : ''}" onclick="setStatus('${v}')">${l}</button>`
+      ).join('');
+      $('roleFilters').innerHTML = ROLES.map(([v, l]) =>
+        `<button class="chip ${currentRole === v ? 'active' : ''}" onclick="setRole('${v}')">${l}</button>`
+      ).join('');
+    }
+
+    function setStatus(s) { currentStatus = s; renderFilters(); loadList(); }
+    function setRole(r) { currentRole = r; renderFilters(); loadList(); }
+
+    function statusLabel(s) {
+      return { pending: 'بانتظار', approved: 'موافق', rejected: 'مرفوض' }[s] || s;
+    }
+    function roleLabel(r) {
+      return { student: 'طالب', doctor: 'دكتور' }[r] || r;
+    }
+
+    // ── List ──
+    async function loadList() {
+      $('loading').style.display = 'block';
+      $('list').innerHTML = '';
+
+      try {
+        const q = new URLSearchParams();
+        if (currentStatus) q.set('status', currentStatus);
+        if (currentRole) q.set('role', currentRole);
+        const users = await api(`/admin/registrations?${q}`);
+
+        $('loading').style.display = 'none';
+        if (!users.length) {
+          $('list').innerHTML = '<div class="empty card">لا توجد طلبات</div>';
+          return;
+        }
+
+        $('list').innerHTML = users.map(u => `
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>${esc(u.name)}</h3>
+                <div class="meta">
+                  ${esc(u.email)}<br>
+                  ${u.role === 'student' ? 'الرقم الجامعي: ' + esc(u.studentId || '—') + '<br>' : ''}
+                  القسم: ${esc(u.department || '—')}<br>
+                  ${u.createdAt ? 'تاريخ الطلب: ' + new Date(u.createdAt).toLocaleString('ar') : ''}
+                </div>
+              </div>
+              <div class="badges">
+                <span class="badge ${u.approvalStatus}">${statusLabel(u.approvalStatus)}</span>
+                <span class="badge ${u.role}">${roleLabel(u.role)}</span>
+              </div>
+            </div>
+            ${u.approvalStatus === 'pending' ? `
+              <div class="actions">
+                <button class="btn-approve" onclick="decide('${u._id}', true)">موافقة</button>
+                <button class="btn-reject" onclick="decide('${u._id}', false)">رفض</button>
+              </div>
+            ` : ''}
+          </div>
+        `).join('');
+      } catch (e) {
+        $('loading').style.display = 'none';
+        toast(e.message, 'error');
+        if (e.message.includes('401') || e.message.includes('مفتاح')) logout();
+      }
+    }
+
+    async function decide(id, approve) {
+      if (!approve && !confirm('هل أنت متأكد من رفض هذا الطلب؟')) return;
+      try {
+        await api(`/admin/registrations/${id}/${approve ? 'approve' : 'reject'}`, 'PATCH');
+        toast(approve ? 'تمت الموافقة' : 'تم الرفض');
+        await refreshAll();
+      } catch (e) {
+        toast(e.message, 'error');
+      }
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    // ── Init ──
+    loadSession();
+    if (session?.token) {
+      enterDashboard();
+    } else {
+      showView(false);
+    }
+  </script>
+</body>
+</html>
