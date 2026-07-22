@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
@@ -6,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:open_filex/open_filex.dart';
 
 import '../utils/member_display.dart';
+import '../widgets/ebla_logo.dart';
 
 class ProjectPdfExporter {
   static Future<void> sharePdf({
@@ -48,6 +50,8 @@ class ProjectPdfExporter {
   ) async {
     final font = await PdfGoogleFonts.amiriRegular();
     final fontBold = await PdfGoogleFonts.amiriBold();
+    final logoBytes = (await rootBundle.load(EblaLogo.assetPath)).buffer.asUint8List();
+    final logoImage = pw.MemoryImage(logoBytes);
 
     pw.Widget h(String t) => pw.Padding(
           padding: const pw.EdgeInsets.only(top: 10, bottom: 4),
@@ -67,6 +71,10 @@ class ProjectPdfExporter {
         pageFormat: PdfPageFormat.a4,
         textDirection: pw.TextDirection.rtl,
         build: (ctx) => [
+          pw.Center(
+            child: pw.Image(logoImage, width: 72, height: 72, fit: pw.BoxFit.contain),
+          ),
+          pw.SizedBox(height: 8),
           pw.Center(
             child: pw.Text(
               'جامعة إيبلا الخاصة',
