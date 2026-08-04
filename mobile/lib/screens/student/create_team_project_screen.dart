@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/constants.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/team_provider.dart';
 
@@ -71,8 +72,10 @@ class _CreateTeamProjectScreenState extends State<CreateTeamProjectScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final maxAllowed = ApiConstants.maxTeamSize;
     final enrolled = (widget.existing?['enrolledCount'] as num?)?.toInt() ?? 1;
     final minStudents = enrolled > 2 ? enrolled : 2;
+    final maxSelectable = maxAllowed < minStudents ? minStudents : maxAllowed;
 
     return Scaffold(
       appBar: AppBar(title: Text(widget.isEdit ? 'تعديل مشروعي' : 'إنشاء مشروع')),
@@ -119,12 +122,13 @@ class _CreateTeamProjectScreenState extends State<CreateTeamProjectScreen> {
                   const Text('عدد الطلاب في الفريق:'),
                   const SizedBox(width: 12),
                   DropdownButton<int>(
-                    value: _maxStudents.clamp(minStudents, 10),
-                    items: List.generate(11 - minStudents, (i) => i + minStudents)
+                    value: _maxStudents.clamp(minStudents, maxSelectable),
+                    items: List.generate(maxSelectable - minStudents + 1, (i) => i + minStudents)
                         .map((n) => DropdownMenuItem(value: n, child: Text('$n')))
                         .toList(),
                     onChanged: (v) => setState(() => _maxStudents = v ?? minStudents),
                   ),
+                  Text(' (حد أقصى $maxAllowed)', style: TextStyle(color: Colors.grey[600], fontSize: 12)),
                 ],
               ),
               const SizedBox(height: 24),

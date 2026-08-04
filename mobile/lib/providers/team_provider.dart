@@ -118,6 +118,7 @@ class TeamProvider extends ChangeNotifier {
     try {
       await api.patch('/team-projects/invitations/$id/${accept ? 'accept' : 'reject'}');
       await fetchInvitations(api);
+      if (accept) await fetchJoined(api);
       return true;
     } catch (e) {
       _error = e.toString().replaceFirst('Exception: ', '');

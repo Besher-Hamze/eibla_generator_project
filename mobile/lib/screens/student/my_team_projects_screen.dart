@@ -64,11 +64,18 @@ class MyTeamProjectsScreenState extends State<MyTeamProjectsScreen> {
     );
   }
 
+  bool _isActiveTeam(String? status) {
+    return status == 'recruiting' ||
+        status == 'pending_supervisor' ||
+        status == 'approved';
+  }
+
   @override
   Widget build(BuildContext context) {
     final tp = context.watch<TeamProvider>();
     final myProject = tp.myProjects.isNotEmpty ? tp.myProjects.first : null;
     final hasProject = myProject != null;
+    final inJoinedTeam = tp.joined.any((p) => _isActiveTeam(p['status']?.toString()));
 
     return Scaffold(
       body: RefreshIndicator(
@@ -81,11 +88,15 @@ class MyTeamProjectsScreenState extends State<MyTeamProjectsScreen> {
                   Text('مشروعي', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
                   const SizedBox(height: 4),
                   Text(
-                    hasProject ? 'مشروع واحد كحد أقصى — يمكنك تعديله' : 'لم تنشئ مشروعاً بعد',
+                    hasProject
+                        ? 'مشروع واحد كحد أقصى — يمكنك تعديله'
+                        : inJoinedTeam
+                            ? 'أنت عضو في مشروع فريق — لا يمكنك إنشاء مشروع جديد'
+                            : 'لم تنشئ مشروعاً بعد',
                     style: TextStyle(color: Colors.grey[600], fontSize: 13),
                   ),
                   const SizedBox(height: 16),
-                  if (!hasProject)
+                  if (!hasProject && !inJoinedTeam)
                     FilledButton.icon(
                       onPressed: () async {
                         final ok = await Navigator.push<bool>(
@@ -98,7 +109,7 @@ class MyTeamProjectsScreenState extends State<MyTeamProjectsScreen> {
                       label: const Text('إنشاء مشروعي'),
                       style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
                     )
-                  else ...[
+                  else if (myProject != null) ...[
                     _ProjectCard(
                       project: myProject,
                       onTap: () => Navigator.push(

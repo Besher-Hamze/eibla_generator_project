@@ -26,6 +26,12 @@ import {
 
 @Injectable()
 export class InvitationsService {
+  private readonly activeTeamStatuses = [
+    ProjectStatus.RECRUITING,
+    ProjectStatus.PENDING_SUPERVISOR,
+    ProjectStatus.APPROVED,
+  ];
+
   constructor(
     @InjectModel(Invitation.name)
     private invitationModel: Model<InvitationDocument>,
@@ -37,19 +43,15 @@ export class InvitationsService {
   async createStudentProject(studentId: string, dto: CreateStudentProjectDto) {
     const ownerId = new Types.ObjectId(studentId);
 
-    const existing = await this.projectModel.findOne({
-      ownerId,
-      status: {
-        $in: [
-          ProjectStatus.RECRUITING,
-          ProjectStatus.PENDING_SUPERVISOR,
-          ProjectStatus.APPROVED,
-        ],
-      },
-    });
-    if (existing) {
+    const membership = await this.findActiveMembership(studentId);
+    if (membership) {
+      if (String(membership.ownerId) === studentId) {
+        throw new ConflictException(
+          'لديك مشروع بالفعل. يمكنك تعديله من صفحة مشروعي.',
+        );
+      }
       throw new ConflictException(
-        'لديك مشروع بالفعل. يمكنك تعديله من صفحة مشروعي.',
+        'أنت عضو في مشروع فريق. لا يمكنك إنشاء مشروع جديد.',
       );
     }
 
@@ -225,6 +227,9 @@ export class InvitationsService {
       const student = await this.userModel.findById(sid);
       if (!student || student.role !== UserRole.STUDENT) continue;
 
+      const studentTeam = await this.findActiveMembership(sid);
+      if (studentTeam) continue;
+
       const alreadyMember = project.memberIds.some((m) => this.refId(m) === sid);
       if (alreadyMember) continue;
 
@@ -277,7 +282,12 @@ export class InvitationsService {
     return { sent: created.length, invitations: created };
   }
 
-  findReceivedInvitations(studentId: string) {
+  async findReceivedInvitations(studentId: string) {
+    const membership = await this.findActiveMembership(studentId);
+    if (membership && String(membership.ownerId) !== studentId) {
+      return [];
+    }
+
     const oid = new Types.ObjectId(studentId);
     return this.invitationModel
       .find({ toUserId: oid, status: InvitationStatus.PENDING })
@@ -323,12 +333,28 @@ export class InvitationsService {
       throw new BadRequestException('اكتمل عدد أعضاء الفريق');
     }
 
+    const otherTeam = await this.findActiveMembership(studentId, String(project._id));
+    if (otherTeam) {
+      throw new BadRequestException(
+        'أنت منضم لمشروع فريق آخر. لا يمكنك قبول دعوة جديدة.',
+      );
+    }
+
     inv.status = InvitationStatus.ACCEPTED;
     await inv.save();
 
     project.memberIds.push(new Types.ObjectId(studentId));
     project.enrolledCount = project.memberIds.length;
     await project.save();
+
+    await this.invitationModel.updateMany(
+      {
+        toUserId: new Types.ObjectId(studentId),
+        status: InvitationStatus.PENDING,
+        _id: { $ne: inv._id },
+      },
+      { $set: { status: InvitationStatus.REJECTED } },
+    );
 
     await this.notificationsService.create({
       userId: String(inv.fromUserId),
@@ -486,6 +512,18 @@ export class InvitationsService {
     );
 
     return project;
+  }
+
+  private async findActiveMembership(studentId: string, excludeProjectId?: string) {
+    const oid = new Types.ObjectId(studentId);
+    const filter: Record<string, unknown> = {
+      memberIds: oid,
+      status: { $in: this.activeTeamStatuses },
+    };
+    if (excludeProjectId) {
+      filter._id = { $ne: new Types.ObjectId(excludeProjectId) };
+    }
+    return this.projectModel.findOne(filter).exec();
   }
 
   private refId(value: unknown): string {

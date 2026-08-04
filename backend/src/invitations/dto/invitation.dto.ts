@@ -16,7 +16,7 @@ export class CreateStudentProjectDto {
 
   @IsInt()
   @Min(2)
-  @Max(10)
+  @Max(4)
   maxStudents: number;
 }
 
@@ -39,7 +39,7 @@ export class UpdateStudentProjectDto {
   @IsOptional()
   @IsInt()
   @Min(2)
-  @Max(10)
+  @Max(4)
   maxStudents?: number;
 }
 

@@ -111,9 +111,9 @@ class _AiChatScreenState extends State<AiChatScreen> {
               runSpacing: 8,
               alignment: WrapAlignment.center,
               children: [
-                _Chip('اقترح مشروع ذكاء اصطناعي', () => _send('اقترح مشروع ذكاء اصطناعي')),
-                _Chip('تطبيق موبايل', () => _send('أفكار تطبيق موبايل')),
-                _Chip('مشاريع IoT', () => _send('مشاريع IoT')),
+                _Chip('عطيني فكرة مشروع', () => _send('عطيني فكرة مشروع')),
+                _Chip('اقترح مشروع ذكاء اصطناعي', () => _send('اقترح 2-3 مشاريع ذكاء اصطناعي')),
+                _Chip('أفكار تطبيق موبايل', () => _send('أعطني 3 أفكار تطبيقات موبايل')),
               ],
             ),
           ),
@@ -185,7 +185,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
                   maxLines: 4,
                   minLines: 1,
                   decoration: InputDecoration(
-                    hintText: 'اسأل عن أفكار مشاريع...',
+                    hintText: 'اسأل: عطيني فكرة مشروع...',
                     filled: true,
                     fillColor: cs.surfaceContainerHighest,
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(22), borderSide: BorderSide.none),

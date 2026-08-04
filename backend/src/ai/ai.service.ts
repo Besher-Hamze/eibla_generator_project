@@ -32,13 +32,15 @@ export class AiService {
     return this.withRag(async () => {
       const [{ results }, chat] = await Promise.all([
         this.ragClient.search(`مشاريع تخرج في مجال ${topic}`, 5),
-        this.ragClient.chat(`اقترح فكرة مشروع تخرج مبتكرة في مجال: ${topic}`),
+        this.ragClient.chat(
+          `[قدّم 2 أو 3 أفكار مشاريع مختصرة ومرقّمة في مجال: ${topic}. كل فكرة: عنوان + وصف قصير + تقنيات أساسية.]`,
+        ),
       ]);
 
       return {
         topic,
         source: 'rag',
-        suggestions: results.map((r) => ({
+        suggestions: results.slice(0, 3).map((r) => ({
           title: r.title,
           description: r.description,
           technologies: parseTechnologies(r.technologies),
@@ -96,7 +98,22 @@ export class AiService {
 
   chat(message: string, context?: string, history: RagMessage[] = [], model?: string) {
     return this.withRag(async () => {
-      const query = context ? `${context}\n\n${message}` : message;
+      const hasHistory = history.length > 0;
+      const wantsIdeas = this.looksLikeIdeaRequest(message);
+
+      let prefix = '';
+      if (!hasHistory && wantsIdeas) {
+        prefix =
+          '[قدّم 2 أو 3 أفكار مشاريع مختصرة ومرقّمة فقط. في النهاية اطلب من الطالب اختيار فكرة للتفصيل.]\n\n';
+      } else if (hasHistory) {
+        prefix =
+          '[الطالب يتابع عن فكرة اختارها — قدّم تفاصيل موسعة عن الفكرة المطلوبة فقط.]\n\n';
+      }
+
+      const query = context
+        ? `${prefix}${context}\n\n${message}`
+        : `${prefix}${message}`;
+
       const [{ message: reply }, { results }] = await Promise.all([
         this.ragClient.chat(query, history, model),
         this.ragClient.search(message, 3),
@@ -108,14 +125,20 @@ export class AiService {
           title: r.title,
           description: r.description,
         })),
-        suggestions: [
-          'اقترح مشروع ذكاء اصطناعي',
-          'أفكار تطبيقات موبايل',
-          'مشاريع IoT',
-        ],
+        suggestions: hasHistory
+          ? ['المزيد عن الفكرة 1', 'المزيد عن الفكرة 2', 'اقترح أفكاراً أخرى']
+          : [
+              'عطيني فكرة مشروع',
+              'اقترح مشروع ذكاء اصطناعي',
+              'أفكار تطبيقات موبايل',
+            ],
         source: 'rag',
       };
     });
+  }
+
+  private looksLikeIdeaRequest(message: string): boolean {
+    return /فكرة|فكرت|اقترح|أفكار|ideas?|suggest|مشروع/i.test(message);
   }
 
   getModels() {

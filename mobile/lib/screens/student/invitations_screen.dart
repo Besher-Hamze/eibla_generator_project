@@ -18,8 +18,17 @@ class _InvitationsScreenState extends State<InvitationsScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _refresh());
   }
 
-  Future<void> _refresh() {
-    return context.read<TeamProvider>().fetchInvitations(context.read<AuthProvider>().api);
+  Future<void> _refresh() async {
+    final api = context.read<AuthProvider>().api;
+    final tp = context.read<TeamProvider>();
+    await tp.fetchJoined(api);
+    await tp.fetchInvitations(api);
+  }
+
+  bool _isActiveTeam(String? status) {
+    return status == 'recruiting' ||
+        status == 'pending_supervisor' ||
+        status == 'approved';
   }
 
   String _projectId(dynamic projectField) {
@@ -56,85 +65,111 @@ class _InvitationsScreenState extends State<InvitationsScreen> {
   @override
   Widget build(BuildContext context) {
     final tp = context.watch<TeamProvider>();
+    final inJoinedTeam = tp.joined.any((p) => _isActiveTeam(p['status']?.toString()));
+
     return Scaffold(
-      body: tp.loading && tp.invitations.isEmpty
+      body: tp.loading && tp.invitations.isEmpty && !inJoinedTeam
           ? const Center(child: CircularProgressIndicator())
           : RefreshIndicator(
               onRefresh: _refresh,
-              child: tp.invitations.isEmpty
+              child: inJoinedTeam
                   ? ListView(
                       physics: const AlwaysScrollableScrollPhysics(),
-                      children: const [
-                        SizedBox(height: 200),
-                        Center(child: Text('لا توجد دعوات')),
-                      ],
-                    )
-                  : ListView.builder(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      padding: const EdgeInsets.all(12),
-                      itemCount: tp.invitations.length,
-                      itemBuilder: (context, i) {
-                        final inv = tp.invitations[i];
-                        final project = inv['projectId'];
-                        final from = inv['fromUserId'];
-                        final title = project is Map ? project['title'] : 'مشروع';
-                        final fromName = from is Map ? from['name'] : '—';
-                        final desc = project is Map ? project['description']?.toString() ?? '' : '';
-                        final max = project is Map ? project['maxStudents'] : null;
-                        final enrolled = project is Map ? project['enrolledCount'] : null;
-
-                        return Card(
-                          margin: const EdgeInsets.only(bottom: 10),
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(14),
-                            onTap: () => _openInvitation(inv),
-                            child: Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: Text(
-                                          title ?? '',
-                                          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
-                                        ),
-                                      ),
-                                      const Icon(Icons.chevron_left),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text('من: $fromName'),
-                                  if (desc.isNotEmpty) ...[
-                                    const SizedBox(height: 6),
-                                    Text(
-                                      desc,
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(color: Colors.grey[700], fontSize: 13),
-                                    ),
-                                  ],
-                                  if (max != null) ...[
-                                    const SizedBox(height: 6),
-                                    Text('$enrolled/$max طلاب', style: const TextStyle(fontSize: 13)),
-                                  ],
-                                  const SizedBox(height: 8),
-                                  Text(
-                                    'اضغط لعرض التفاصيل وقبول أو رفض الدعوة',
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      color: Theme.of(context).colorScheme.primary,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                ],
-                              ),
+                      padding: const EdgeInsets.all(16),
+                      children: [
+                        Card(
+                          color: Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.35),
+                          child: const Padding(
+                            padding: EdgeInsets.all(16),
+                            child: Text(
+                              'أنت عضو في مشروع فريق نشط.\nلا يمكنك استلام دعوات جديدة أو إنشاء مشروع آخر.',
                             ),
                           ),
-                        );
-                      },
-                    ),
+                        ),
+                        const SizedBox(height: 12),
+                        ...tp.joined.where((p) => _isActiveTeam(p['status']?.toString())).map(
+                              (p) => ListTile(
+                                leading: const Icon(Icons.groups),
+                                title: Text(p['title']?.toString() ?? 'مشروع'),
+                                subtitle: const Text('عضو في الفريق'),
+                              ),
+                            ),
+                      ],
+                    )
+                  : tp.invitations.isEmpty
+                      ? ListView(
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          children: const [
+                            SizedBox(height: 200),
+                            Center(child: Text('لا توجد دعوات')),
+                          ],
+                        )
+                      : ListView.builder(
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          padding: const EdgeInsets.all(12),
+                          itemCount: tp.invitations.length,
+                          itemBuilder: (context, i) {
+                            final inv = tp.invitations[i];
+                            final project = inv['projectId'];
+                            final from = inv['fromUserId'];
+                            final title = project is Map ? project['title'] : 'مشروع';
+                            final fromName = from is Map ? from['name'] : '—';
+                            final desc = project is Map ? project['description']?.toString() ?? '' : '';
+                            final max = project is Map ? project['maxStudents'] : null;
+                            final enrolled = project is Map ? project['enrolledCount'] : null;
+
+                            return Card(
+                              margin: const EdgeInsets.only(bottom: 10),
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(14),
+                                onTap: () => _openInvitation(inv),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(16),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: Text(
+                                              title ?? '',
+                                              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
+                                            ),
+                                          ),
+                                          const Icon(Icons.chevron_left),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text('من: $fromName'),
+                                      if (desc.isNotEmpty) ...[
+                                        const SizedBox(height: 6),
+                                        Text(
+                                          desc,
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(color: Colors.grey[700], fontSize: 13),
+                                        ),
+                                      ],
+                                      if (max != null) ...[
+                                        const SizedBox(height: 6),
+                                        Text('$enrolled/$max طلاب', style: const TextStyle(fontSize: 13)),
+                                      ],
+                                      const SizedBox(height: 8),
+                                      Text(
+                                        'اضغط لعرض التفاصيل وقبول أو رفض الدعوة',
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: Theme.of(context).colorScheme.primary,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
             ),
     );
   }
