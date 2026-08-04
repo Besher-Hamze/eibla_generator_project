@@ -1,0 +1,510 @@
+<mxfile host="app.diagrams.net" agent="Cursor" pages="2">
+  <diagram id="erd-page" name="ERD">
+    <mxGraphModel dx="1583" dy="1117" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="user-entity" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#001FCC;fontColor=#001FCC;" value="&lt;b&gt;USER&lt;/b&gt;" vertex="1">
+          <mxGeometry height="226" width="280" x="680" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="user-f1" parent="user-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="_id : ObjectId  &lt;b&gt;PK&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="280" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="user-f2" parent="user-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="name : String" vertex="1">
+          <mxGeometry height="22" width="280" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="user-f3" parent="user-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="email : String  &lt;b&gt;UNIQUE&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="280" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="user-f4" parent="user-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="password : String" vertex="1">
+          <mxGeometry height="22" width="280" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="user-f5" parent="user-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="role : Enum (student | doctor)" vertex="1">
+          <mxGeometry height="22" width="280" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="user-f6" parent="user-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="department : String" vertex="1">
+          <mxGeometry height="22" width="280" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="user-f7" parent="user-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="studentId : String" vertex="1">
+          <mxGeometry height="22" width="280" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="user-f8" parent="user-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="approvalStatus : Enum (pending | approved | rejected)" vertex="1">
+          <mxGeometry height="22" width="280" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="user-f9" parent="user-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="createdAt, updatedAt : Date" vertex="1">
+          <mxGeometry height="22" width="280" y="204" as="geometry" />
+        </mxCell>
+        <mxCell id="project-entity" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#234020;" value="&lt;b&gt;PROJECT&lt;/b&gt;" vertex="1">
+          <mxGeometry height="270" width="310" x="640" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="proj-f1" parent="project-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="_id : ObjectId  &lt;b&gt;PK&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="310" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="proj-f2" parent="project-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="title, description : String" vertex="1">
+          <mxGeometry height="22" width="310" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="proj-f3" parent="project-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="technologies : String[]" vertex="1">
+          <mxGeometry height="22" width="310" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="proj-f4" parent="project-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="status : Enum (available | recruiting | pending_supervisor | approved | rejected | locked | completed)" vertex="1">
+          <mxGeometry height="22" width="310" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="proj-f5" parent="project-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="maxStudents, enrolledCount : Number" vertex="1">
+          <mxGeometry height="22" width="310" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="proj-f6" parent="project-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="ownerId : ObjectId  &lt;b&gt;FK → User&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="310" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="proj-f7" parent="project-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="supervisorId : ObjectId  &lt;b&gt;FK → User&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="310" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="proj-f8" parent="project-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="memberIds : ObjectId[]  &lt;b&gt;FK → User&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="310" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="proj-f9" parent="project-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="createdBy, lockedBy : ObjectId  &lt;b&gt;FK → User&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="310" y="204" as="geometry" />
+        </mxCell>
+        <mxCell id="proj-f10" parent="project-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="aiGenerated : Boolean, sourcePdf : String" vertex="1">
+          <mxGeometry height="22" width="310" y="226" as="geometry" />
+        </mxCell>
+        <mxCell id="proj-f11" parent="project-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="createdAt, updatedAt : Date" vertex="1">
+          <mxGeometry height="22" width="310" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="inv-entity" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#604000;" value="&lt;b&gt;INVITATION&lt;/b&gt;" vertex="1">
+          <mxGeometry height="204" width="300" x="120" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="inv-f1" parent="inv-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="_id : ObjectId  &lt;b&gt;PK&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="300" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="inv-f2" parent="inv-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="projectId : ObjectId  &lt;b&gt;FK → Project&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="300" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="inv-f3" parent="inv-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="fromUserId : ObjectId  &lt;b&gt;FK → User&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="300" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="inv-f4" parent="inv-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="toUserId : ObjectId  &lt;b&gt;FK → User&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="300" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="inv-f5" parent="inv-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="status : Enum (pending | accepted | rejected)" vertex="1">
+          <mxGeometry height="22" width="300" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="inv-f6" parent="inv-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="message : String" vertex="1">
+          <mxGeometry height="22" width="300" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="inv-f7" parent="inv-entity" style="text;strokeColor=none;fillColor=#fff9e6;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontStyle=2;" value="UNIQUE (projectId + toUserId)" vertex="1">
+          <mxGeometry height="22" width="300" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="req-entity" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#5c1a18;" value="&lt;b&gt;PROJECT_REQUEST&lt;/b&gt;" vertex="1">
+          <mxGeometry height="204" width="320" x="1220" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="req-f1" parent="req-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="_id : ObjectId  &lt;b&gt;PK&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="320" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="req-f2" parent="req-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="projectId : ObjectId  &lt;b&gt;FK → Project&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="320" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="req-f3" parent="req-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="studentId : ObjectId  &lt;b&gt;FK → User&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="320" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="req-f4" parent="req-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="doctorId : ObjectId  &lt;b&gt;FK → User&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="320" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="req-f5" parent="req-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="status : Enum (pending | approved | rejected)" vertex="1">
+          <mxGeometry height="22" width="320" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="req-f6" parent="req-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="studentNote : String" vertex="1">
+          <mxGeometry height="22" width="320" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="req-f7" parent="req-entity" style="text;strokeColor=none;fillColor=#fff0f0;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontStyle=2;" value="UNIQUE (projectId + studentId)" vertex="1">
+          <mxGeometry height="22" width="320" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="notif-entity" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#4a2f55;" value="&lt;b&gt;NOTIFICATION&lt;/b&gt;" vertex="1">
+          <mxGeometry height="226" width="340" x="420" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="notif-f1" parent="notif-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="_id : ObjectId  &lt;b&gt;PK&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="340" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="notif-f2" parent="notif-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="userId : ObjectId  &lt;b&gt;FK → User&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="340" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="notif-f3" parent="notif-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="type : Enum (approval | rejection | feedback | invitation | supervisor_request | team_full | info)" vertex="1">
+          <mxGeometry height="22" width="340" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="notif-f4" parent="notif-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="title, message : String" vertex="1">
+          <mxGeometry height="22" width="340" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="notif-f5" parent="notif-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="read : Boolean" vertex="1">
+          <mxGeometry height="22" width="340" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="notif-f6" parent="notif-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="relatedRequestId : ObjectId  &lt;b&gt;FK → ProjectRequest&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="340" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="notif-f7" parent="notif-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="createdAt, updatedAt : Date" vertex="1">
+          <mxGeometry height="22" width="340" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="fb-entity" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#604000;" value="&lt;b&gt;FEEDBACK&lt;/b&gt;" vertex="1">
+          <mxGeometry height="182" width="340" x="900" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="fb-f1" parent="fb-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="_id : ObjectId  &lt;b&gt;PK&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="340" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="fb-f2" parent="fb-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="projectRequestId : ObjectId  &lt;b&gt;FK → ProjectRequest&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="340" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="fb-f3" parent="fb-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="doctorId : ObjectId  &lt;b&gt;FK → User&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="340" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="fb-f4" parent="fb-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="studentId : ObjectId  &lt;b&gt;FK → User&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="340" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="fb-f5" parent="fb-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="message : String" vertex="1">
+          <mxGeometry height="22" width="340" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="fb-f6" parent="fb-entity" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="createdAt, updatedAt : Date" vertex="1">
+          <mxGeometry height="22" width="340" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="r-user-proj" edge="1" parent="1" source="user-entity" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=light-dark(#000000, #adc8ff);fontColor=#001FCC;" target="project-entity" value="1 : N&#xa;owns / supervises / members">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r-proj-inv" edge="1" parent="1" source="project-entity" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.35;entryDx=0;entryDy=0;strokeColor=#100B1C;edgeStyle=orthogonalEdgeStyle;" target="inv-entity" value="1 : N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="530" y="588" />
+              <mxPoint x="530" y="630" />
+              <mxPoint x="420" y="630" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r-user-inv" edge="1" parent="1" source="user-entity" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=0;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#100B1C;fontColor=#001FCC;edgeStyle=orthogonalEdgeStyle;" target="inv-entity" value="1 : N&#xa;sends / receives">
+          <mxGeometry relative="1" x="-0.2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r-proj-req" edge="1" parent="1" source="project-entity" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;strokeColor=light-dark(#000000, #adc8ff);edgeStyle=orthogonalEdgeStyle;" target="req-entity" value="1 : N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="630" />
+              <mxPoint x="1110" y="630" />
+              <mxPoint x="1110" y="610" />
+              <mxPoint x="1220" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r-user-req" edge="1" parent="1" source="user-entity" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#100B1C;fontColor=#001FCC;edgeStyle=orthogonalEdgeStyle;" target="req-entity" value="1 : N&#xa;student / doctor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r-user-notif" edge="1" parent="1" source="user-entity" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#100B1C;edgeStyle=orthogonalEdgeStyle;" target="notif-entity" value="1 : N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="750" y="320" />
+              <mxPoint x="530" y="320" />
+              <mxPoint x="530" y="568" />
+              <mxPoint x="590" y="568" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r-req-notif" edge="1" parent="1" source="req-entity" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=light-dark(#000000, #adc8ff);dashed=1;edgeStyle=orthogonalEdgeStyle;" target="notif-entity" value="1 : N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1440" y="704" />
+              <mxPoint x="1440" y="1100" />
+              <mxPoint x="830" y="1100" />
+              <mxPoint x="830" y="973" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r-req-fb" edge="1" parent="1" source="req-entity" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#100B1C;" target="fb-entity" value="1 : N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1380" y="820" />
+              <mxPoint x="1070" y="820" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r-user-fb" edge="1" parent="1" source="user-entity" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.35;entryDx=0;entryDy=0;strokeColor=#100B1C;edgeStyle=orthogonalEdgeStyle;" target="fb-entity" value="1 : N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="890" y="340" />
+              <mxPoint x="1070" y="340" />
+              <mxPoint x="1070" y="568" />
+              <mxPoint x="1250" y="568" />
+              <mxPoint x="1250" y="923.7" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="usecase-page" name="Use Case Diagram">
+    <mxGraphModel dx="2111" dy="1489" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="uc0" />
+        <mxCell id="uc1" parent="uc0" />
+        <mxCell id="uc-title" parent="uc1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontColor=#001FCC;" value="&lt;b&gt;Ebla Graduation Projects System — Use Case Diagram&lt;/b&gt;&lt;br&gt;Mobile App + NestJS Backend + Admin Panel + RAG Service" vertex="1">
+          <mxGeometry height="50" width="1100" x="450" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="system-boundary" parent="uc1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontStyle=1;fontSize=14;fillColor=#f5f7ff;strokeColor=#001FCC;strokeWidth=2;dashed=0;spacingTop=8;" value="Ebla Graduation Projects System" vertex="1">
+          <mxGeometry height="1380" width="1360" x="320" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-student" parent="uc1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dae8fc;strokeColor=#001FCC;" value="Student&#xa;(طالب)" vertex="1">
+          <mxGeometry height="90" width="50" x="80" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-doctor" parent="uc1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;" value="Doctor&#xa;(دكتور)" vertex="1">
+          <mxGeometry height="90" width="50" x="80" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-admin" parent="uc1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;" value="Admin&#xa;(مدير)" vertex="1">
+          <mxGeometry height="90" width="50" x="1780" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-rag" parent="uc1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#e1d5e7;strokeColor=#9673a6;" value="RAG / AI&#xa;Service" vertex="1">
+          <mxGeometry height="90" width="50" x="1780" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-auth-group" parent="uc1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fontStyle=1;fillColor=#ffffff;strokeColor=#001FCC;dashed=1;spacingTop=4;spacingLeft=6;" value="Authentication &amp;amp; Setup" vertex="1">
+          <mxGeometry height="200" width="300" x="360" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-register" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#001FCC;" value="Register Account" vertex="1">
+          <mxGeometry height="50" width="120" x="390" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-login" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#001FCC;" value="Login / Logout" vertex="1">
+          <mxGeometry height="50" width="110" x="530" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-server" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#001FCC;" value="Configure Server IP" vertex="1">
+          <mxGeometry height="50" width="130" x="390" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-approval-status" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#001FCC;" value="View Approval Status" vertex="1">
+          <mxGeometry height="50" width="110" x="540" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-student-group" parent="uc1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fontStyle=1;fillColor=#ffffff;strokeColor=#001FCC;dashed=1;spacingTop=4;spacingLeft=6;" value="Student — Team Projects" vertex="1">
+          <mxGeometry height="340" width="620" x="360" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-browse-ref" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#001FCC;" value="Browse Reference Projects" vertex="1">
+          <mxGeometry height="50" width="150" x="390" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-create-team" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#001FCC;" value="Create Team Project" vertex="1">
+          <mxGeometry height="50" width="140" x="560" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-update-team" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#001FCC;" value="Update Team Project" vertex="1">
+          <mxGeometry height="50" width="140" x="720" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-invite" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#001FCC;" value="Invite Teammates" vertex="1">
+          <mxGeometry height="50" width="130" x="390" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-accept-inv" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#001FCC;" value="Accept / Reject Invitation" vertex="1">
+          <mxGeometry height="50" width="160" x="540" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-submit-sup" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#001FCC;" value="Submit to Supervisor" vertex="1">
+          <mxGeometry height="50" width="150" x="720" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-export-pdf" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#001FCC;" value="Export Project PDF" vertex="1">
+          <mxGeometry height="50" width="140" x="390" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-request-ref" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#001FCC;" value="Request Reference Project" vertex="1">
+          <mxGeometry height="50" width="160" x="550" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-my-requests" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#001FCC;" value="View My Requests" vertex="1">
+          <mxGeometry height="50" width="130" x="730" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-ai-chat" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#001FCC;" value="AI Assistant Chat" vertex="1">
+          <mxGeometry height="50" width="130" x="390" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-notif-student" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#001FCC;" value="View Notifications" vertex="1">
+          <mxGeometry height="50" width="140" x="540" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-doctor-group" parent="uc1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fontStyle=1;fillColor=#ffffff;strokeColor=#82b366;dashed=1;spacingTop=4;spacingLeft=6;" value="Doctor — Supervision" vertex="1">
+          <mxGeometry height="300" width="620" x="360" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-pending-sup" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" value="View Pending Supervision Requests" vertex="1">
+          <mxGeometry height="50" width="200" x="365" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-approve-sup" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" value="Approve / Reject Supervision" vertex="1">
+          <mxGeometry height="50" width="180" x="600" y="775" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-supervised" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" value="View Supervised Projects" vertex="1">
+          <mxGeometry height="50" width="150" x="810" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-approve-req" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" value="Approve / Reject Project Request" vertex="1">
+          <mxGeometry height="50" width="200" x="580" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-feedback" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" value="Send Feedback to Student" vertex="1">
+          <mxGeometry height="50" width="170" x="630" y="990" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-browse-doctor" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" value="Browse Reference Catalog" vertex="1">
+          <mxGeometry height="50" width="160" x="760" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-view-doctors" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" value="View Doctors List" vertex="1">
+          <mxGeometry height="50" width="140" x="390" y="980" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-notif-doctor" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" value="View Notifications" vertex="1">
+          <mxGeometry height="50" width="140" x="500" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-admin-group" parent="uc1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fontStyle=1;fillColor=#ffffff;strokeColor=#d6b656;dashed=1;spacingTop=4;spacingLeft=6;" value="Admin Panel (Web)" vertex="1">
+          <mxGeometry height="280" width="620" x="1020" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-admin-login" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;" value="Admin Login" vertex="1">
+          <mxGeometry height="50" width="120" x="1050" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-dashboard" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;" value="View Dashboard Stats" vertex="1">
+          <mxGeometry height="50" width="150" x="1190" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-list-reg" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;" value="List Registration Requests" vertex="1">
+          <mxGeometry height="50" width="170" x="1360" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-approve-student" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;" value="Approve Student Registration" vertex="1">
+          <mxGeometry height="50" width="180" x="1050" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-approve-doctor" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;" value="Approve Doctor Registration" vertex="1">
+          <mxGeometry height="50" width="180" x="1250" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-reject-reg" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;" value="Reject Registration" vertex="1">
+          <mxGeometry height="50" width="150" x="1450" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-filter-reg" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;" value="Filter by Role / Status" vertex="1">
+          <mxGeometry height="50" width="150" x="1050" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-ai-group" parent="uc1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fontStyle=1;fillColor=#ffffff;strokeColor=#9673a6;dashed=1;spacingTop=4;spacingLeft=6;" value="AI / RAG Integration" vertex="1">
+          <mxGeometry height="200" width="620" x="1020" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-rag-chat" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;" value="RAG Chat Response" vertex="1">
+          <mxGeometry height="50" width="140" x="1050" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-ai-suggest" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;" value="AI Project Suggestion" vertex="1">
+          <mxGeometry height="50" width="150" x="1210" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-pdf-parse" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;" value="Extract Project from PDF" vertex="1">
+          <mxGeometry height="50" width="160" x="1380" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-model-list" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;" value="List AI Models" vertex="1">
+          <mxGeometry height="50" width="120" x="1050" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-shared-group" parent="uc1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fontStyle=1;fillColor=#ffffff;strokeColor=#666666;dashed=1;spacingTop=4;spacingLeft=6;" value="Shared Services" vertex="1">
+          <mxGeometry height="160" width="620" x="1020" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-send-notif" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;" value="Send Push Notifications" vertex="1">
+          <mxGeometry height="50" width="160" x="1050" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-mark-read" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;" value="Mark Notifications Read" vertex="1">
+          <mxGeometry height="50" width="160" x="1230" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-seed" parent="uc1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;" value="Seed Reference Projects (Excel)" vertex="1">
+          <mxGeometry height="50" width="180" x="1410" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-inc-login" edge="1" parent="uc1" source="uc-admin-login" style="endArrow=open;dashed=1;html=1;rounded=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;strokeColor=#666666;fontSize=10;" target="uc-login" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-ext-ai" edge="1" parent="uc1" source="uc-ai-chat" style="endArrow=open;dashed=1;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#9673a6;fontSize=10;" target="uc-rag-chat" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-s1" edge="1" parent="uc1" source="actor-student" style="endArrow=none;html=1;strokeColor=#001FCC;" target="uc-register">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-s2" edge="1" parent="uc1" source="actor-student" style="endArrow=none;html=1;strokeColor=#001FCC;" target="uc-login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-s3" edge="1" parent="uc1" source="actor-student" style="endArrow=none;html=1;strokeColor=#001FCC;" target="uc-server">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-s4" edge="1" parent="uc1" source="actor-student" style="endArrow=none;html=1;strokeColor=#001FCC;" target="uc-approval-status">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-s5" edge="1" parent="uc1" source="actor-student" style="endArrow=none;html=1;strokeColor=#001FCC;" target="uc-browse-ref">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-s6" edge="1" parent="uc1" source="actor-student" style="endArrow=none;html=1;strokeColor=#001FCC;" target="uc-create-team">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-s7" edge="1" parent="uc1" source="actor-student" style="endArrow=none;html=1;strokeColor=#001FCC;" target="uc-update-team">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-s8" edge="1" parent="uc1" source="actor-student" style="endArrow=none;html=1;strokeColor=#001FCC;" target="uc-invite">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-s9" edge="1" parent="uc1" source="actor-student" style="endArrow=none;html=1;strokeColor=#001FCC;" target="uc-accept-inv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-s10" edge="1" parent="uc1" source="actor-student" style="endArrow=none;html=1;strokeColor=#001FCC;" target="uc-submit-sup">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-s11" edge="1" parent="uc1" source="actor-student" style="endArrow=none;html=1;strokeColor=#001FCC;" target="uc-export-pdf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-s12" edge="1" parent="uc1" source="actor-student" style="endArrow=none;html=1;strokeColor=#001FCC;" target="uc-request-ref">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-s13" edge="1" parent="uc1" source="actor-student" style="endArrow=none;html=1;strokeColor=#001FCC;" target="uc-my-requests">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-s14" edge="1" parent="uc1" source="actor-student" style="endArrow=none;html=1;strokeColor=#001FCC;" target="uc-ai-chat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-s15" edge="1" parent="uc1" source="actor-student" style="endArrow=none;html=1;strokeColor=#001FCC;" target="uc-notif-student">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-d1" edge="1" parent="uc1" source="actor-doctor" style="endArrow=none;html=1;strokeColor=#82b366;" target="uc-login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-d2" edge="1" parent="uc1" source="actor-doctor" style="endArrow=none;html=1;strokeColor=#82b366;" target="uc-pending-sup">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-d3" edge="1" parent="uc1" source="actor-doctor" style="endArrow=none;html=1;strokeColor=#82b366;" target="uc-approve-sup">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-d4" edge="1" parent="uc1" source="actor-doctor" style="endArrow=none;html=1;strokeColor=#82b366;" target="uc-supervised">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-d5" edge="1" parent="uc1" source="actor-doctor" style="endArrow=none;html=1;strokeColor=#82b366;" target="uc-approve-req">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-d6" edge="1" parent="uc1" source="actor-doctor" style="endArrow=none;html=1;strokeColor=#82b366;" target="uc-feedback">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-d7" edge="1" parent="uc1" source="actor-doctor" style="endArrow=none;html=1;strokeColor=#82b366;" target="uc-browse-doctor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-d8" edge="1" parent="uc1" source="actor-doctor" style="endArrow=none;html=1;strokeColor=#82b366;" target="uc-view-doctors">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-d9" edge="1" parent="uc1" source="actor-doctor" style="endArrow=none;html=1;strokeColor=#82b366;" target="uc-notif-doctor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-a1" edge="1" parent="uc1" source="actor-admin" style="endArrow=none;html=1;strokeColor=#d6b656;" target="uc-admin-login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-a2" edge="1" parent="uc1" source="actor-admin" style="endArrow=none;html=1;strokeColor=#d6b656;" target="uc-dashboard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-a3" edge="1" parent="uc1" source="actor-admin" style="endArrow=none;html=1;strokeColor=#d6b656;" target="uc-list-reg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-a4" edge="1" parent="uc1" source="actor-admin" style="endArrow=none;html=1;strokeColor=#d6b656;" target="uc-approve-student">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-a5" edge="1" parent="uc1" source="actor-admin" style="endArrow=none;html=1;strokeColor=#d6b656;" target="uc-approve-doctor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-a6" edge="1" parent="uc1" source="actor-admin" style="endArrow=none;html=1;strokeColor=#d6b656;" target="uc-reject-reg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-a7" edge="1" parent="uc1" source="actor-admin" style="endArrow=none;html=1;strokeColor=#d6b656;" target="uc-filter-reg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-r1" edge="1" parent="uc1" source="actor-rag" style="endArrow=none;html=1;strokeColor=#9673a6;dashed=1;" target="uc-rag-chat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-r2" edge="1" parent="uc1" source="actor-rag" style="endArrow=none;html=1;strokeColor=#9673a6;dashed=1;" target="uc-ai-suggest">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-r3" edge="1" parent="uc1" source="actor-rag" style="endArrow=none;html=1;strokeColor=#9673a6;dashed=1;" target="uc-pdf-parse">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-r4" edge="1" parent="uc1" source="actor-rag" style="endArrow=none;html=1;strokeColor=#9673a6;dashed=1;" target="uc-model-list">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-legend" parent="uc1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#f5f7ff;strokeColor=#001FCC;fontColor=#333333;spacing=8;" value="&lt;b&gt;Actors&lt;/b&gt;&lt;hr&gt;Student — Flutter mobile app&lt;br&gt;Doctor — Flutter mobile app&lt;br&gt;Admin — Web dashboard (/admin)&lt;br&gt;RAG/AI — External Python service (port 8000)" vertex="1">
+          <mxGeometry height="110" width="620" x="1020" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-flow" parent="uc1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#f5f7ff;strokeColor=#001FCC;fontColor=#333333;spacing=8;" value="&lt;b&gt;Main Flows&lt;/b&gt;&lt;hr&gt;1. Register → Admin Approval → Login → Use App&lt;br&gt;2. Student creates team project → invites → submits to doctor&lt;br&gt;3. Doctor approves supervision → project status updated&lt;br&gt;4. Student uses AI chat / exports PDF" vertex="1">
+          <mxGeometry height="110" width="620" x="1020" y="1060" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/server_config.dart';
 import '../../providers/auth_provider.dart';
 import '../../widgets/ebla_logo.dart';
+import '../../widgets/server_settings_panel.dart';
 import 'login_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -32,6 +34,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   Future<void> _register() async {
     if (!_formKey.currentState!.validate()) return;
+    if (!await ServerConfig.isConfigured()) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('يرجى حفظ إعدادات الخادم أولاً')),
+      );
+      return;
+    }
     final auth = context.read<AuthProvider>();
     final ok = await auth.register(
       name: _name.text.trim(),
@@ -119,6 +128,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
                   child: auth.loading ? const CircularProgressIndicator(color: Colors.white) : const Text('تسجيل'),
                 ),
+                const SizedBox(height: 24),
+                const ServerSettingsPanel(),
               ],
             ),
           ),

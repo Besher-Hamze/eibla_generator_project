@@ -7,7 +7,6 @@ import '../widgets/ebla_logo.dart';
 import 'auth/login_screen.dart';
 import 'auth/account_status_screen.dart';
 import 'home/home_shell.dart';
-import 'settings/server_settings_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -28,7 +27,7 @@ class _SplashScreenState extends State<SplashScreen> {
     if (!mounted) return;
     if (!configured) {
       Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (_) => const ServerSettingsScreen(required: true)),
+        MaterialPageRoute(builder: (_) => const LoginScreen(expandServerSettings: true)),
       );
       return;
     }

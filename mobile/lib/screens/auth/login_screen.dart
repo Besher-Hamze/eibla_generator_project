@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/app_theme.dart';
+import '../../core/server_config.dart';
 import '../../providers/auth_provider.dart';
 import '../../widgets/ebla_logo.dart';
+import '../../widgets/server_settings_panel.dart';
 import 'auth_navigation.dart';
 import 'register_screen.dart';
-import '../settings/server_settings_screen.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+  final bool expandServerSettings;
+
+  const LoginScreen({super.key, this.expandServerSettings = false});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -18,6 +21,18 @@ class _LoginScreenState extends State<LoginScreen> {
   final _email = TextEditingController(text: 'student@ebla.edu');
   final _password = TextEditingController(text: 'student123');
   final _formKey = GlobalKey<FormState>();
+  bool _serverConfigured = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkServer();
+  }
+
+  Future<void> _checkServer() async {
+    final configured = await ServerConfig.isConfigured();
+    if (mounted) setState(() => _serverConfigured = configured);
+  }
 
   @override
   void dispose() {
@@ -28,6 +43,13 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Future<void> _login() async {
     if (!_formKey.currentState!.validate()) return;
+    if (!await ServerConfig.isConfigured()) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('يرجى حفظ إعدادات الخادم أولاً')),
+      );
+      return;
+    }
     final auth = context.read<AuthProvider>();
     final ok = await auth.login(_email.text.trim(), _password.text);
     if (!mounted) return;
@@ -50,16 +72,6 @@ class _LoginScreenState extends State<LoginScreen> {
         foregroundColor: EblaColors.ink,
         elevation: 0,
         surfaceTintColor: Colors.transparent,
-        actions: [
-          IconButton(
-            tooltip: 'إعدادات الخادم',
-            icon: const Icon(Icons.settings),
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const ServerSettingsScreen()),
-            ),
-          ),
-        ],
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -117,6 +129,11 @@ class _LoginScreenState extends State<LoginScreen> {
                     MaterialPageRoute(builder: (_) => const RegisterScreen()),
                   ),
                   child: const Text('إنشاء حساب جديد'),
+                ),
+                const SizedBox(height: 24),
+                ServerSettingsPanel(
+                  initiallyExpanded: widget.expandServerSettings || !_serverConfigured,
+                  onSaved: _checkServer,
                 ),
               ],
             ),
